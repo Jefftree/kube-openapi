@@ -207,6 +207,13 @@ type SecurityDefinitions map[string]*SecurityScheme
 // or an array of strings. Mainly here for serialization purposes
 type StringOrArray []string
 
+// IsZero reports whether s is empty, ensuring omitzero omits both nil and
+// non-nil empty StringOrArray slices in encoding/json and encoding/json/v2.
+// A pointer receiver avoids boxing the slice header on every marshaled Schema.
+func (s *StringOrArray) IsZero() bool {
+	return s == nil || len(*s) == 0
+}
+
 // Contains returns true when the value is contained in the slice
 func (s StringOrArray) Contains(value string) bool {
 	for _, str := range s {
